@@ -1,0 +1,73 @@
+/**
+ * TinyPNG Desktop — 设计 token（黑绿 · 终端极简）
+ * 所有颜色/间距/字体集中在此，组件里只引用变量，禁止散写色值。
+ */
+:root {
+  /* —— 背景层次（近黑，带极淡绿调）—— */
+  --bg:          #090D0B;
+  --bg-elev:     #0E1411;
+  --surface:     #121A16;
+  --surface-hi:  #16211B;
+
+  /* —— 边框 / 分隔（绿调灰）—— */
+  --line:        #1C2A23;
+  --line-strong: #2A3F34;
+
+  /* —— 品牌绿（冷调霓虹薄荷，非刺眼）—— */
+  --green:       #22E88F;
+  --green-hi:    #4FF0A6;
+  --green-dim:   #148A55;
+  --green-glow:  rgba(34, 232, 143, 0.22);
+  --green-wash:  rgba(34, 232, 143, 0.08);
+
+  /* —— 文字 —— */
+  --text:        #E6F0EA;
+  --text-muted:  #6E837A;
+  --text-faint:  #43514A;
+
+  /* —— 状态 —— */
+  --danger:      #FF5C5C;
+  --warn:        #FFC24B;
+
+  /* —— 尺寸 —— */
+  --radius:      10px;
+  --radius-sm:   7px;
+  --gap:         16px;
+
+  /* —— 字体 —— */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Menlo", "Consolas",
+    monospace;
+
+  color-scheme: dark;
+}
+
+/* —— 基础 reset —— */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #app { height: 100%; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* 数字、路径、状态等用等宽，强化终端质感 */
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+::selection { background: var(--green-glow); color: var(--green-hi); }
+
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea { font-family: inherit; }
